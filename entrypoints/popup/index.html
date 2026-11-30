@@ -2,12 +2,30 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Default Popup Title</title>
+    <title>Site Timer</title>
     <meta name="manifest.type" content="browser_action" />
   </head>
   <body>
-    <div id="app"></div>
+    <h1>⏱ Site Timer</h1>
+
+    <h2>Today</h2>
+    <ul id="usage"></ul>
+    <p id="empty" class="muted" hidden>Nothing tracked yet today. Browse a bit and come back!</p>
+
+    <h2>Daily limits</h2>
+    <form id="limit-form">
+      <input id="domain" placeholder="youtube.com" required />
+      <input id="minutes" type="number" placeholder="min" min="1" max="1440" required />
+      <button type="submit">Add</button>
+    </form>
+    <p id="error" role="alert" class="error"></p>
+    <ul id="limits"></ul>
+
+    <div class="actions">
+      <button id="export">Export CSV</button>
+      <button id="clear" class="danger">Clear data</button>
+    </div>
+
     <script type="module" src="./main.ts"></script>
   </body>
 </html>
